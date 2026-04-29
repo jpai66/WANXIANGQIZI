@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万象亲子营地</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑;}
+    body{color:#333;overflow-x:hidden;background:#080d23;}
+
+    /* 宇宙星空背景 */
+    .stars-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 50% 50%, #102048, #040818);
+        z-index: -3;
+    }
+
+    /* 星空闪烁 */
+    .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        pointer-events: none;
+    }
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2.5s infinite alternate;
+    }
+    @keyframes twinkle {
+        0% { opacity: 0.2; }
+        100% { opacity: 1; }
+    }
+
+    /* 彩色浮动大光点 */
+    .floating-dots {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+    .dot {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.75;
+        animation: float 9s ease-in-out infinite;
+    }
+    @keyframes float {
+        0% { transform: translate(0, 0); }
+        50% { transform: translate(40px, -50px); }
+        100% { transform: translate(0, 0); }
+    }
+
+    /* 顶部LOGO（保留，正常大小） */
+    .top{text-align:center;padding:40px 0;position:relative;z-index:1;}
+    .top img{width:420px;}
+
+    /* 导航 */
+    .nav{
+        background:rgba(255,255,255,0.92);
+        display:flex;justify-content:center;gap:25px;padding:16px 0;
+        position:sticky;top:0;z-index:99;
+    }
+    .nav a{text-decoration:none;font-size:16px;color:#222;font-weight:600;}
+    .container{max-width:1200px;margin:auto;padding:20px;position:relative;z-index:1;}
+    .title{text-align:center;font-size:26px;margin:30px 0;color:#fff;}
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+        gap:25px;
+        margin-bottom:50px;
+    }
+    .item{
+        background:rgba(255,255,255,0.95);
+        border-radius:12px;overflow:hidden;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .item img{width:100%;height:200px;object-fit:cover;}
+    .info{padding:15px;}
+    .info h3{font-size:17px;margin-bottom:8px;}
+    .info p{font-size:14px;line-height:1.6;color:#555;}
+    .box{
+        background:rgba(255,255,255,0.95);
+        border-radius:12px;padding:30px;margin-bottom:30px;
+        line-height:1.8;font-size:15px;
+    }
+    .form{
+        background:rgba(255,255,255,0.95);
+        border-radius:12px;padding:30px;
+    }
+    .form input,.form textarea{
+        width:100%;padding:12px;margin-bottom:15px;border:1px solid #ddd;border-radius:6px;
+    }
+    .form button{
+        width:100%;padding:14px;background:#2ECC71;color:#fff;border:none;border-radius:8px;font-size:16px;
+    }
+    .contact{
+        background:rgba(255,255,255,0.95);
+        border-radius:12px;padding:30px;text-align:center;line-height:2;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 只有宇宙星空 + 彩色光点 -->
+<div class="stars-bg"></div>
+<div class="stars" id="stars"></div>
+<div class="floating-dots" id="dots"></div>
+
+<div class="top">
+    <img src="logo.png" alt="万象亲子营地">
+</div>
+
+<div class="nav">
+    <a href="#home">首页</a>
+    <a href="#project">营地项目</a>
+    <a href="#about">关于我们</a>
+    <a href="#suggest">意见建议</a>
+    <a href="#contact">联系我们</a>
+</div>
+
+<div class="container" id="home">
+    <div class="box">
+        万象亲子营地面向大众家庭开放，提供自然教育、农事体验、科普研学、亲子互动等多元化服务，让每个家庭都能在自然中收获快乐与成长。
+    </div>
+</div>
+
+<div class="container" id="project">
+    <h2 class="title">营地项目</h2>
+    <div class="grid">
+        <div class="item"><img src="img01.jpg"><div class="info"><h3>热带农业科普教育</h3><p>认识热带植物，学习生态知识，在自然中感受科学魅力，提升认知与观察能力。</p></div></div>
+        <div class="item"><img src="img02.jpg"><div class="info"><h3>农事采摘体验</h3><p>亲手采摘新鲜果蔬，体验农耕乐趣，感受劳动价值，享受亲子田园时光。</p></div></div>
+        <div class="item"><img src="img03.jpg"><div class="info"><h3>节日主题活动</h3><p>结合传统节日开展文化体验、手工、游戏，让孩子在欢乐中学习传统文化。</p></div></div>
+        <div class="item"><img src="img04.jpg"><div class="info"><h3>互动拓展</h3><p>亲子团队游戏与体能拓展，提升协作能力，拉近亲子距离，增强家庭默契。</p></div></div>
+        <div class="item"><img src="img05.jpg"><div class="info"><h3>意见建议征集</h3><p>欢迎所有家庭提出宝贵意见，我们持续优化，为大家提供更好的体验。</p></div></div>
+        <div class="item"><img src="img06.jpg"><div class="info"><h3>现代农业科普</h3><p>了解智能种植、无土栽培等现代农业技术，感受科技农业的独特魅力。</p></div></div>
+        <div class="item"><img src="img07.jpg"><div class="info"><h3>热带果蔬采摘</h3><p>体验热带特色水果采摘，品尝最新鲜的海岛果实，感受浓郁热带风情。</p></div></div>
+        <div class="item"><img src="img08.jpg"><div class="info"><h3>植物观察探索</h3><p>近距离观察植物生长，培养观察力、专注力，激发孩子对自然的热爱。</p></div></div>
+        <div class="item"><img src="img09.jpg"><div class="info"><h3>创意DIY手工</h3><p>利用自然材料创作手工，锻炼想象力与动手能力，留下美好亲子纪念。</p></div></div>
+        <div class="item"><img src="img10.jpg"><div class="info"><h3>海岛茶文化体验</h3><p>学习茶知识、泡茶礼仪，感受传统茶文化，培养耐心与礼仪素养。</p></div></div>
+        <div class="item"><img src="img11.jpg"><div class="info"><h3>田园生活体验</h3><p>沉浸式体验田园慢生活，放松身心，享受温馨治愈的亲子时光。</p></div></div>
+    </div>
+</div>
+
+<div class="container" id="about">
+    <h2 class="title">关于我们</h2>
+    <div class="box">
+        <strong>万象亲子营地</strong>是海南地区极具影响力的亲子自然教育与研学实践平台，专注为3–14岁青少年及家庭提供高品质、沉浸式、多元化的户外成长体验。<br><br>
+        我们依托海南得天独厚的自然生态与热带农业资源，打造集自然科普、农耕实践、文化传承、素质拓展、亲子互动于一体的综合性营地教育体系，以“体验式学习”为核心，让孩子在真实自然环境中探索、感知、成长。<br><br>
+        营地拥有专业的课程研发团队、经验丰富的研学导师、完善的安全保障体系与标准化服务流程，坚持“安全第一、教育为本、体验至上”的理念，已为数千家庭提供高质量亲子活动，深受家长与孩子的信赖与好评。<br><br>
+        未来，我们将持续深耕亲子教育领域，不断创新课程内容、升级服务体验，致力于成为海南领先、国内知名的亲子研学品牌，让更多孩子在自然中收获知识、快乐、勇气与力量，陪伴每一个家庭共同成长。
+    </div>
+</div>
+
+<div class="container" id="suggest">
+    <h2 class="title">意见建议征集</h2>
+    <div class="form">
+        <input type="text" placeholder="您的姓名">
+        <input type="text" placeholder="您的电话">
+        <textarea rows="5" placeholder="请写下您的意见或建议"></textarea>
+        <button>提交建议</button>
+    </div>
+</div>
+
+<div class="container" id="contact">
+    <h2 class="title">联系我们</h2>
+    <div class="contact">
+        地址：海南省海口市美兰区演丰镇万象亲子营地<br>
+        电话：135XXXX6789<br>
+        营业时间：09:00-18:00<br>
+        面向所有大众家庭开放，欢迎前来体验！
+    </div>
+</div>
+
+<script>
+    // 星空闪烁
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 220; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random() * 3 + 0.8;
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = x + '%';
+        star.style.top = y + '%';
+        star.style.animationDelay = Math.random() * 2.5 + 's';
+        stars.appendChild(star);
+    }
+
+    // 彩色大浮动光点
+    const colors = ['#ff77ff', '#33ddff', '#33ffaa', '#ffdd44', '#cc99ff'];
+    const dots = document.getElementById('dots');
+    for (let i = 0; i < 60; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        const size = Math.random() * 7 + 5;
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = x + '%';
+        dot.style.top = y + '%';
+        dot.style.backgroundColor = color;
+        dot.style.animationDelay = Math.random() * 9 + 's';
+        dots.appendChild(dot);
+    }
+</script>
+</body>
+</html>
